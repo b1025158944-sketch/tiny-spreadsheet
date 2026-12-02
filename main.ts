@@ -46,7 +46,7 @@ if(t==5)return(FN[n[1]]||(_=>J))(n[2]);return bin(n[1],ev(n[2]),ev(n[3]));};
 const io=v=>T[i]&&T[i][4]==v;
 const bn=(n,ops)=>()=>{let a=n(),t;while((t=T[i])&&ops.includes(t[4])){i++;a=[6,t[4],a,n()];}return a;};
 const pr=()=>{const t=T[i++];if(t[0]!=null)return+t[0];if(t[1]!=null)return t[1].slice(1,-1).replaceAll('""','"');
-if(t[2]!=null){const[a,b]=t[2].replaceAll('$','').split(':').map(s=>[s.charCodeAt(0)-64,+s.slice(1)]);if(!b)return[0,a[0],a[1]];return[1,...[a[0],b[0]].sort((x,y)=>x-y),...[a[1],b[1]].sort((x,y)=>x-y)];}
+if(t[2]!=null){const[a,b]=t[2].replaceAll('$','').split(':').map(s=>[s.charCodeAt(0)-64,+s.slice(1)]);if(!b)return[0,a[0],a[1]];return[1,Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];}
 if(t[3]!=null){if(io('(')){i++;const g=[];if(!io(')')){g.push(cmp());while(io(',')){i++;g.push(cmp());}}i++;return[5,t[3],g];}
 return{TRUE:true,FALSE:false}[t[3]]??[2];}
 return[cmp(),i++][0];};
