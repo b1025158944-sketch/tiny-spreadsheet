@@ -6,7 +6,7 @@ const fl=Math.floor,fin=x=>isFinite(x)?x:U;
 const tn=v=>typeof v=='number';
 const ts=v=>typeof v=='string';
 const NT=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*(%?)\s*$/i;
-const RX=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d\d?(?::\$?[A-Z]\$?[1-9]\d\d?)?)(?![\w.(])|([_A-Za-z][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
+const RX=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d?\d?(?::\$?[A-Z]\$?[1-9]\d?\d?)?)(?![\w.(])|([_A-Za-z][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 let M,Fs,T,i;
 const num=v=>tn(v)?v:v==null?0:E(v)?v:typeof v=='boolean'?+v:(a=>a?a[2]?+a[1]/100:+a[1]:V)(NT.exec(v));
 const txt=v=>ts(v)?v:v==null?'':E(v)?v:typeof v=='boolean'?v?'TRUE':'FALSE':''+ +v.toPrecision(15);
